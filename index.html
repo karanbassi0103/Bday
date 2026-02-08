@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aditi Birthday Funland • Feb 09</title>
+  <style>
+    :root{
+      --bg:#070714;
+      --card: rgba(255,255,255,.07);
+      --stroke: rgba(255,255,255,.12);
+      --text:#f7f7ff;
+      --muted:#c7c7ea;
+      --pink:#ff4fa3;
+      --violet:#9b7bff;
+      --blue:#58c5ff;
+      --gold:#ffd26f;
+      --shadow: 0 30px 110px rgba(0,0,0,.62);
+      --r: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    button,input{font-family:inherit}
+
+    /* BACKGROUNDS */
+    .bg{
+      position:fixed; inset:0; z-index:-5;
+      background:
+        radial-gradient(1200px 700px at 20% 12%, rgba(255,79,163,.20), transparent 56%),
+        radial-gradient(900px 600px at 80% 32%, rgba(155,123,255,.18), transparent 58%),
+        radial-gradient(700px 450px at 55% 82%, rgba(255,210,111,.12), transparent 60%),
+        linear-gradient(to bottom, #0b0b1c, #070714 55%, #050511);
+      transform: scale(1.02);
+    }
+    canvas#stars{position:fixed; inset:0; z-index:-4}
+    canvas#confetti{position:fixed; inset:0; z-index:90; pointer-events:none}
+    canvas#fireworks{position:fixed; inset:0; z-index:80; pointer-events:none}
+
+    /* FLOATING HEARTS */
+    .float-layer{position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden;}
+    .float-heart{
+      position:absolute;
+      font-size: 18px;
+      opacity: .9;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.4));
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(30px) scale(.9); opacity:.0 }
+      8%{ opacity:.9 }
+      to{ transform: translateY(-110vh) scale(1.35); opacity:0 }
+    }
+
+    /* LAYOUT (LESS TIGHT) */
+    .wrap{max-width:1320px; margin:0 auto; padding:26px 18px 80px;}
+    header{
+      position:sticky; top:12px; z-index:20;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding: 14px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 60px rgba(0,0,0,.35);
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:950; letter-spacing:.2px;}
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      box-shadow: 0 0 18px rgba(255,79,163,.45);
+    }
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+      color:var(--muted);
+      font-size:13px;
+      max-width: 70%;
+      justify-content:flex-end;
+    }
+    .chip{
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      font-weight:850;
+    }
+    .chip:hover{filter:brightness(1.06)}
+    .chip:active{transform: translateY(1px)}
+    .chip.primary{
+      border:none;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      box-shadow: 0 18px 50px rgba(155,123,255,.18);
+      font-weight:950;
+    }
+    .chip.ghost{color:var(--muted); font-weight:850;}
+    .chip.ghost:hover{color:var(--text)}
+
+    .section{ margin-top: 26px; display:grid; gap:22px; }
+    .section::before{
+      content:"";
+      height:1px; width:100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+      border-radius: 999px;
+    }
+
+    .card{
+      border-radius: var(--r);
+      background: rgba(255,255,255,.075);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(760px 260px at 18% 18%, rgba(255,79,163,.18), transparent 62%),
+        radial-gradient(720px 260px at 78% 40%, rgba(88,197,255,.12), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .pad{padding: 22px; position:relative;}
+    .title-row{
+      display:flex; align-items:baseline; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    h1,h2,h3{margin:0}
+    h1{
+      font-size: clamp(36px, 5.2vw, 64px);
+      letter-spacing:-.9px;
+      line-height:1.02;
+    }
+    h2{font-size: 19px; letter-spacing:.2px}
+    .sub{color:var(--muted); line-height:1.85; margin:12px 0 0; font-size:16px;}
+
+    .grid2{display:grid; grid-template-columns: 1.1fr .9fr; gap:22px; align-items:stretch;}
+    .grid3{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:22px;}
+    .grid4{display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:14px;}
+    @media (max-width: 980px){ .grid2,.grid3{grid-template-columns:1fr} .nav{display:none} }
+    @media (max-width: 560px){ .grid4{grid-template-columns: repeat(2, minmax(0,1fr));} }
+
+    /* HERO */
+    .hero{
+      min-height: 560px;
+      display:flex;
+      align-items:center;
+      padding: 26px 22px;
+      position:relative;
+    }
+    .hero-left{flex:1; min-width: 260px; position:relative;}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:9px 13px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:14px;
+    }
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .mini{
+      margin-top: 16px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      color: var(--muted); font-size: 13px;
+    }
+    .mini span{
+      padding:7px 11px; border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    /* COUNTDOWN */
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    .tile{
+      text-align:center;
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .num{font-weight:1000; font-size: 24px;}
+    .lbl{color: var(--muted); font-size: 12px; margin-top: 6px;}
+
+    /* QUOTES */
+    .quoteBox{
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      padding: 16px;
+      line-height:1.85;
+      color: rgba(255,255,255,.95);
+      max-height: 340px;
+      overflow:auto;
+    }
+    .quoteRow{
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      margin: 10px 0;
+    }
+    .quoteRow small{color:var(--muted)}
+
+    /* GALLERY */
+    .ph{
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px dashed rgba(255,255,255,.18);
+      height: 140px;
+      display:flex; align-items:center; justify-content:center;
+      color: var(--muted);
+      font-weight:950;
+    }
+
+    /* LISTS */
+    .list{display:flex; flex-direction:column; gap:12px; margin-top:12px;}
+    .item{
+      padding:12px 14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .item small{color:var(--muted)}
+    .del{
+      border:none; cursor:pointer; color: var(--text);
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .del:hover{filter:brightness(1.06)}
+
+    /* GAME BOXES */
+    .game{
+      border-radius:18px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      padding: 16px;
+    }
+    .game h3{font-size:15px; margin-bottom:10px}
+    .game p{margin:0; color:var(--muted); line-height:1.75; font-size:13px}
+
+    /* MEMORY MATCH */
+    .memoryGrid{margin-top:12px; display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px;}
+    .memCard{
+      height: 80px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      display:flex; align-items:center; justify-content:center;
+      font-size: 30px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .memCard:hover{filter:brightness(1.06)}
+    .memCard:active{transform: translateY(1px)}
+    .memCard.revealed{background: rgba(255,255,255,.10)}
+    .memCard.matched{border-color: rgba(255,210,111,.35); background: rgba(255,210,111,.10)}
+
+    /* TTT */
+    .ttt{margin-top:12px; display:grid; grid-template-columns: repeat(3, 84px); gap:12px;}
+    .sq{
+      width:84px; height:84px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      display:flex; align-items:center; justify-content:center;
+      font-size: 34px;
+      cursor:pointer;
+      user-select:none;
+      transition: filter .12s ease, transform .12s ease;
+    }
+    .sq:hover{filter:brightness(1.06)}
+    .sq:active{transform: translateY(1px)}
+    .tttRow{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px}
+
+    /* SCRAMBLE */
+    .scrambleWord{margin-top:12px; font-weight:1000; letter-spacing: 2px; font-size: 18px;}
+
+    /* SPIN WHEEL */
+    .wheelWrap{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+    canvas#wheel{border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);}
+    .spin-item{
+      padding: 12px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+    }
+    .spin-item small{color:var(--muted)}
+
+    /* KISS CATCHER */
+    .kCanvas{
+      width:100%;
+      max-width: 560px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      display:block;
+    }
+
+    /* QUIZ */
+    .q{
+      margin-top:12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+    }
+    .q h3{margin:0 0 10px; font-size:15px}
+    .opts{display:flex; flex-direction:column; gap:10px}
+    .opt{
+      padding:12px 14px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      cursor:pointer;
+      transition: filter .12s ease, transform .12s ease;
+      user-select:none;
+    }
+    .opt:hover{filter:brightness(1.06)}
+    .opt:active{transform: translateY(1px)}
+    .opt.correct{border-color: rgba(104,255,170,.35); background: rgba(104,255,170,.10)}
+    .opt.wrong{border-color: rgba(255,105,120,.40); background: rgba(255,105,120,.10)}
+
+    /* MODAL */
+    .backdrop{
+      position:fixed; inset:0; display:none;
+      align-items:center; justify-content:center;
+      padding: 18px;
+      background: rgba(0,0,0,.75);
+      z-index: 120;
+    }
+    .modal{
+      width:min(900px, 100%);
+      border-radius: 24px;
+      background: rgba(16,16,26,.92);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .modalTop{
+      padding: 18px;
+      background:
+        radial-gradient(820px 320px at 20% 20%, rgba(255,79,163,.22), transparent 62%),
+        radial-gradient(820px 320px at 80% 40%, rgba(88,197,255,.14), transparent 62%),
+        rgba(255,255,255,.04);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .modalBody{padding: 16px;}
+    .modal h3{margin:0 0 8px}
+    .modal p{margin:0; color: var(--muted); line-height:1.85; white-space:pre-line}
+    .x{
+      position:absolute; top: 14px; right: 14px;
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.35);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .x:hover{filter:brightness(1.06)}
+
+    footer{
+      margin-top: 22px;
+      padding: 18px 6px;
+      color: var(--muted);
+      font-size: 13px;
+      opacity:.9;
+      text-align:center;
+    }
+
+    @keyframes blink{ 0%,49%{opacity:1} 50%,100%{opacity:0} }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <canvas id="stars"></canvas>
+  <canvas id="fireworks"></canvas>
+  <canvas id="confetti"></canvas>
+  <div class="float-layer" id="floatLayer"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> Aditi Birthday Funland</div>
+      <div class="nav" id="navLinks"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+        <button class="chip" id="musicBtn">🎵 Music</button>
+        <button class="chip" id="sparkleBtn">✨ Sparkle</button>
+        <button class="chip primary" id="celebrateBtn">🎉 Celebration Mode</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="section" id="home">
+      <div class="card hero">
+        <div class="hero-left">
+          <div class="badge">🎂 Feb 09 • K-Drama Energy • Ice Cream Queen • M4 Dreams</div>
+          <h1>Aditi’s Birthday Funland ✨</h1>
+          <p class="sub">
+            A big birthday world built just for Aditi — full of love quotes, games, quizzes,
+            surprises, and a whole lot of ✨ fun ✨. (K-drama fan edition 🎬)
+          </p>
+          <div class="hero-actions">
+            <button class="chip primary" id="openLetter">💌 Open Birthday Letter</button>
+            <button class="chip" id="scrollGames">🎮 Jump to Games</button>
+            <button class="chip" id="scrollQuotes">💞 Jump to Love Quotes</button>
+            <button class="chip" id="floatHearts">💖 Launch Hearts</button>
+          </div>
+          <div class="mini">
+            <span>Love: 100%</span><span>Fun: 100%</span><span>K-Drama: ∞</span><span>Smile Mode: ON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN + QUICK ACTIONS -->
+    <section class="section grid2" id="countdown">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>⏳ Countdown to Feb 09</h2>
+            <div style="color:var(--muted); font-size:13px;">(shows next Feb 09 automatically)</div>
+          </div>
+          <div class="countdown">
+            <div class="tile"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+            <div class="tile"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+            <div class="tile"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+            <div class="tile"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+          </div>
+          <div class="sub" id="bdayLine"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>⚡ Quick Surprises</h2>
+            <div style="color:var(--muted); font-size:13px;">tap for instant joy</div>
+          </div>
+          <div class="grid4">
+            <button class="chip" id="btnCompliment">🌸 Compliment</button>
+            <button class="chip" id="btnQuote">💞 Random Quote</button>
+            <button class="chip" id="btnFirework">🎆 Firework</button>
+            <button class="chip" id="btnConfetti">🎉 Confetti</button>
+            <button class="chip" id="btnKiss">💋 Kiss Pop</button>
+            <button class="chip" id="btnIce">🍦 Ice Cream</button>
+            <button class="chip" id="btnDrama">🎬 K-Drama</button>
+            <button class="chip" id="btnM4">🏎️ BMW M4</button>
+          </div>
+          <p class="sub" id="quickOutput"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL PERSONAL SECTIONS -->
+    <section class="section grid2" id="specials">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🎬 K-Drama Portal</h2>
+            <button class="chip primary" id="dramaBtn">Reveal scene</button>
+          </div>
+          <div class="game">
+            <div id="dramaOut" style="white-space:pre-line; font-weight:950; line-height:1.85;"></div>
+            <p class="sub">Cute, cinematic, main-character energy — no cringe.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🍦 Ice Cream Wishes</h2>
+            <button class="chip" id="iceBtn">Pick a flavor</button>
+          </div>
+          <div class="game">
+            <div id="iceOut" style="white-space:pre-line; font-weight:950; line-height:1.85;"></div>
+            <p class="sub">Because Aditi + ice cream = perfect combo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🏎️ BMW M4 Dream Garage</h2>
+            <button class="chip" id="m4Btn">Ignition</button>
+          </div>
+          <div class="game">
+            <div id="m4Out" style="white-space:pre-line; font-weight:950; line-height:1.85;"></div>
+            <p class="sub">Smooth, classy, powerful — like her vibe.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🎶 Nancy (MOMOLAND) Corner</h2>
+            <button class="chip primary" id="nancyBtn">Drop the vibe</button>
+          </div>
+          <div class="game">
+            <div id="nancyOut" style="white-space:pre-line; font-weight:950; line-height:1.85;"></div>
+            <p class="sub">Fun energy, happy mood, celebration mode.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIG LOVE QUOTES -->
+    <section class="section" id="quotes">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>💞 Love Quotes Library (100+)</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="chip" id="shuffleQuotes">🔁 Shuffle</button>
+              <button class="chip" id="copyTopQuote">📋 Copy top quote</button>
+              <button class="chip primary" id="quoteStorm">💖 Quote Storm</button>
+            </div>
+          </div>
+          <div class="quoteBox" id="quoteBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE LETTER + BODY-KIND MESSAGE -->
+    <section class="section grid2" id="letter">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>💌 Birthday Letter (Typewriter)</h2>
+            <button class="chip" id="retype">⌛ Re-type</button>
+          </div>
+          <div class="game" style="min-height:190px;">
+            <div id="typedLetter" style="white-space:pre-line; line-height:1.9;"></div>
+            <span id="cursor" style="display:inline-block;width:10px;height:18px;background:rgba(255,255,255,.85);border-radius:2px;vertical-align:-3px;animation:blink 1s infinite;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🌼 Gentle Reminder (body-kind)</h2>
+            <button class="chip primary" id="gentleBtn">Show message</button>
+          </div>
+          <div class="game">
+            <div id="gentleOut" style="white-space:pre-line; font-weight:950; line-height:1.85;"></div>
+            <p class="sub">No pressure. Just kindness. Always.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY PLACEHOLDERS -->
+    <section class="section" id="gallery">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>📸 Photo Gallery (optional)</h2>
+            <div style="color:var(--muted); font-size:13px;">Replace placeholders with real photos later</div>
+          </div>
+          <div class="grid4">
+            <div class="ph">Photo 1</div><div class="ph">Photo 2</div><div class="ph">Photo 3</div><div class="ph">Photo 4</div>
+            <div class="ph">Photo 5</div><div class="ph">Photo 6</div><div class="ph">Photo 7</div><div class="ph">Photo 8</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISH WALL + SURPRISES -->
+    <section class="section grid2" id="wishwall">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>⭐ Wish Wall (saved in browser)</h2>
+            <button class="chip" id="clearWishes">🧹 Clear</button>
+          </div>
+          <div class="game">
+            <form id="wishForm" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input id="wishInput" maxlength="140" placeholder="Write a wish for Aditi (max 140)..." style="flex:1; min-width:220px; padding:12px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: var(--text); outline:none;" />
+              <button class="chip primary" type="submit">Add Wish ✨</button>
+            </form>
+            <div class="list" id="wishList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🎁 Tiny Surprises (Aditi edition)</h2>
+            <button class="chip primary" id="surpriseBtn">Reveal</button>
+          </div>
+          <div class="game">
+            <div id="surpriseOut" style="white-space:pre-line; line-height:1.85; font-weight:950;"></div>
+            <p class="sub">Cute + respectful surprises. Zero awkwardness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZZES -->
+    <section class="section grid2" id="quizzes">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🧠 Quiz 1: “How well do you know Aditi?”</h2>
+            <button class="chip" id="resetQuiz1">Reset</button>
+          </div>
+          <div id="quiz1"></div>
+          <p class="sub" id="quiz1Score"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>💗 Quiz 2: Aditi Vibe Quiz</h2>
+            <button class="chip" id="resetQuiz2">Reset</button>
+          </div>
+          <div id="quiz2"></div>
+          <p class="sub" id="quiz2Score"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="section" id="games">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🎮 Games Arcade</h2>
+            <div style="color:var(--muted); font-size:13px;">more spacing, more comfort, more fun</div>
+          </div>
+
+          <div class="grid3">
+            <div class="game">
+              <h3>💋 Kiss Catcher (cute)</h3>
+              <p>Move the basket left/right and catch 💋. Cute only.</p>
+              <canvas id="kissGame" class="kCanvas" width="560" height="280"></canvas>
+              <div class="tttRow">
+                <button class="chip" id="kissStart">Start</button>
+                <button class="chip" id="kissStop">Stop</button>
+                <div style="color:var(--muted); font-size:13px;">Score: <b id="kissScore">0</b></div>
+              </div>
+            </div>
+
+            <div class="game">
+              <h3>🧩 Memory Match</h3>
+              <p>Find all matching emoji pairs.</p>
+              <div class="tttRow">
+                <button class="chip primary" id="memNew">New Game</button>
+                <div style="color:var(--muted); font-size:13px;">Moves: <b id="memMoves">0</b></div>
+              </div>
+              <div class="memoryGrid" id="memoryGrid"></div>
+            </div>
+
+            <div class="game">
+              <h3>❌⭕ Tic-Tac-Toe</h3>
+              <p>Play vs a simple bot.</p>
+              <div class="ttt" id="ttt"></div>
+              <div class="tttRow">
+                <button class="chip" id="tttReset">Reset</button>
+                <div style="color:var(--muted); font-size:13px;" id="tttStatus">Your turn.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <div class="grid3">
+            <div class="game">
+              <h3>🔤 Word Scramble</h3>
+              <p>Unscramble the word. Hint included.</p>
+              <div class="scrambleWord" id="scrambleWord">—</div>
+              <div style="color:var(--muted); font-size:13px; margin-top:8px;" id="scrambleHint">Hint: —</div>
+              <div class="tttRow">
+                <input id="scrambleInput" maxlength="20" placeholder="Your answer..." style="flex:1; min-width:200px; padding:12px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: var(--text); outline:none;" />
+                <button class="chip primary" id="scrambleCheck">Check</button>
+                <button class="chip" id="scrambleNew">New</button>
+              </div>
+              <div class="sub" id="scrambleOut"></div>
+            </div>
+
+            <div class="game">
+              <h3>🎡 Love Spin Wheel (Aditi)</h3>
+              <p>Spin to unlock a cute “love reward”.</p>
+              <div class="wheelWrap">
+                <div style="position:relative; width:270px; height:270px;">
+                  <canvas id="wheel" width="270" height="270"></canvas>
+                  <div style="position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+                    width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:22px solid rgba(255,255,255,.92);
+                    filter: drop-shadow(0 10px 18px rgba(0,0,0,.55));"></div>
+                </div>
+                <div style="flex:1; min-width: 200px;">
+                  <button class="chip primary" id="spinBtn">Spin 🎡</button>
+                  <button class="chip" id="shuffleBtn">Shuffle</button>
+                  <div class="sub" id="spinOut"></div>
+                </div>
+              </div>
+              <div style="margin-top:12px;" id="spinHistory"></div>
+            </div>
+
+            <div class="game">
+              <h3>💗 Tap-the-Hearts</h3>
+              <p>Click hearts quickly to score! (30 sec)</p>
+              <div class="tttRow">
+                <button class="chip primary" id="tapStart">Start</button>
+                <div style="color:var(--muted); font-size:13px;">Time: <b id="tapTime">30</b>s</div>
+                <div style="color:var(--muted); font-size:13px;">Score: <b id="tapScore">0</b></div>
+              </div>
+              <div id="tapZone" style="position:relative; height:230px; border-radius:18px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); overflow:hidden; margin-top:12px;"></div>
+              <div class="sub" id="tapOut"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYLIST + CONTROLS -->
+    <section class="section grid2" id="playlist">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🎵 Mini Playlist Ideas (Nancy + K-vibes)</h2>
+            <button class="chip" id="newSongIdea">New idea</button>
+          </div>
+          <div class="game">
+            <div id="songOut" style="font-weight:950; line-height:1.85;"></div>
+            <p class="sub">Replace with her favorite tracks later for max effect.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🎊 Celebration Controls</h2>
+            <div style="color:var(--muted); font-size:13px;">instant party</div>
+          </div>
+          <div class="grid4">
+            <button class="chip" id="confettiNow">🎉 Confetti</button>
+            <button class="chip" id="fireworksNow">🎆 Fireworks</button>
+            <button class="chip" id="heartsNow">💖 Hearts</button>
+            <button class="chip" id="kissNow">💋 Kiss</button>
+            <button class="chip" id="sparkleNow">✨ Sparkle</button>
+            <button class="chip" id="calmNow">🫧 Calm</button>
+            <button class="chip" id="partyNow">🪩 Party</button>
+            <button class="chip primary" id="megaNow">🌟 MEGA</button>
+          </div>
+          <p class="sub">Mega = confetti + fireworks + hearts + sparkle together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINALE -->
+    <section class="section" id="finale">
+      <div class="card">
+        <div class="pad">
+          <div class="title-row">
+            <h2>🏁 Finale: Birthday Crown</h2>
+            <button class="chip primary" id="finaleBtn">👑 Crown Aditi</button>
+          </div>
+          <p class="sub" style="margin-top:0;">
+            Press “Crown Aditi” to launch the grand finale: fireworks + confetti + hearts + a special message.
+          </p>
+          <div class="game" id="finaleOut" style="white-space:pre-line; font-weight:950; line-height:1.9;"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with 💛 for Aditi • Feb 09 •     </footer>
+  </div>
+
+  <!-- MODAL -->
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="x" id="close">✕</button>
+      <div class="modalTop">
+        <h3 id="mTitle">Title</h3>
+        <p id="mBody">Body</p>
+      </div>
+      <div class="modalBody" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="chip primary" id="mBoom">✨ Sparkle</button>
+        <button class="chip" id="mCopy">📋 Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" loop></audio>
+
+<script>
+/* ===================== PERSONALIZE THESE 2 LINES ===================== */
+const FROM_NAME = "Karan";
+const ONE_SPECIAL_LINE = "You deserve a day filled with peace, laughter, and the sweetest memories.";
+/* ==================================================================== */
+
+const $ = (id)=>document.getElementById(id);
+function escapeHtml(str){ return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function shuffleArray(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } }
+
+/* Nav */
+const sections = [
+  ["home","Home"],["countdown","Countdown"],["specials","Specials"],["quotes","Quotes"],
+  ["letter","Letter"],["gallery","Gallery"],["wishwall","Wish Wall"],["quizzes","Quizzes"],
+  ["games","Games"],["playlist","Playlist"],["finale","Finale"]
+];
+$("navLinks").innerHTML = sections.map(([id,name]) => `<a class="chip ghost" href="#${id}">${name}</a>`).join("");
+
+/* Modal */
+const backdrop = $("backdrop");
+function openModal(title, body){
+  $("mTitle").textContent = title;
+  $("mBody").textContent = body;
+  backdrop.style.display = "flex";
+  burstConfetti(140);
+}
+function closeModal(){ backdrop.style.display = "none"; }
+$("close").addEventListener("click", closeModal);
+backdrop.addEventListener("click", (e)=>{ if(e.target===backdrop) closeModal(); });
+document.addEventListener("keydown", (e)=>{ if(e.key==="Escape" && backdrop.style.display==="flex") closeModal(); });
+$("mBoom").addEventListener("click", ()=> megaCelebration(220));
+$("mCopy").addEventListener("click", async ()=>{
+  try{ await navigator.clipboard.writeText($("mTitle").textContent + "\n\n" + $("mBody").textContent); burstConfetti(90); alert("Copied ✅"); }
+  catch{ alert("Copy not supported on this device."); }
+});
+
+/* Countdown */
+const TARGET_MONTH = 1; // Feb
+const TARGET_DAY = 9;
+function nextBirthday(){
+  const now = new Date();
+  let y = now.getFullYear();
+  const b = new Date(y, TARGET_MONTH, TARGET_DAY, 0,0,0,0);
+  if (now > b) y += 1;
+  return new Date(y, TARGET_MONTH, TARGET_DAY, 0,0,0,0);
+}
+function updateCountdown(){
+  const target = nextBirthday();
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0){ $("d").textContent="0"; $("h").textContent="0"; $("m").textContent="0"; $("s").textContent="0"; return; }
+  const total = Math.floor(diff/1000);
+  const days = Math.floor(total/(24*3600));
+  const hrs  = Math.floor((total%(24*3600))/3600);
+  const mins = Math.floor((total%3600)/60);
+  const secs = total%60;
+  $("d").textContent=String(days);
+  $("h").textContent=String(hrs).padStart(2,"0");
+  $("m").textContent=String(mins).padStart(2,"0");
+  $("s").textContent=String(secs).padStart(2,"0");
+  const isBday = (now.getMonth()===TARGET_MONTH && now.getDate()===TARGET_DAY);
+  $("bdayLine").textContent = isBday ? "Today is Feb 09 — HAPPY BIRTHDAY ADITI 🎂✨" : "Counting down to Aditi’s Feb 09 magic ✨";
+}
+updateCountdown(); setInterval(updateCountdown, 1000);
+
+/* Stars */
+const starCanvas = $("stars");
+const sctx = starCanvas.getContext("2d");
+let stars = [];
+function sResize(){
+  starCanvas.width = innerWidth * devicePixelRatio;
+  starCanvas.height = innerHeight * devicePixelRatio;
+  sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  stars = Array.from({length: 170}, ()=>({ x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*1.7, a:.25+Math.random()*.75, tw:.005+Math.random()*.015 }));
+}
+addEventListener("resize", sResize); sResize();
+function starTick(){
+  sctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const st of stars){
+    st.a += (Math.random()-.5)*st.tw;
+    st.a = Math.max(.12, Math.min(1, st.a));
+    sctx.globalAlpha = st.a;
+    sctx.fillStyle="white";
+    sctx.beginPath(); sctx.arc(st.x, st.y, st.r, 0, Math.PI*2); sctx.fill();
+  }
+  sctx.globalAlpha=1;
+  requestAnimationFrame(starTick);
+}
+starTick();
+
+/* Confetti */
+const confCanvas = $("confetti");
+const cctx = confCanvas.getContext("2d");
+let confetti = [];
+function cResize(){
+  confCanvas.width = innerWidth * devicePixelRatio;
+  confCanvas.height = innerHeight * devicePixelRatio;
+  cctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+addEventListener("resize", cResize); cResize();
+function burstConfetti(n=180){
+  const w=innerWidth, h=innerHeight;
+  for(let i=0;i<n;i++){
+    confetti.push({
+      x: Math.random()*w, y: -20 - Math.random()*h*0.2,
+      r: 3 + Math.random()*4,
+      vx: -2 + Math.random()*4,
+      vy: 2 + Math.random()*6,
+      rot: Math.random()*Math.PI,
+      vr: -0.2 + Math.random()*0.4,
+      life: 220 + Math.random()*90,
+      hue: [330, 260, 210, 45][Math.floor(Math.random()*4)],
+      sat: 92, light: 60
+    });
+  }
+}
+function confTick(){
+  cctx.clearRect(0,0,innerWidth,innerHeight);
+  confetti = confetti.filter(p=>p.life>0);
+  for(const p of confetti){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.03; p.rot+=p.vr; p.life--;
+    cctx.save();
+    cctx.translate(p.x,p.y); cctx.rotate(p.rot);
+    cctx.fillStyle = `hsl(${p.hue} ${p.sat}% ${p.light}%)`;
+    cctx.fillRect(-p.r, -p.r, p.r*2, p.r*1.4);
+    cctx.restore();
+  }
+  requestAnimationFrame(confTick);
+}
+confTick();
+
+/* Fireworks */
+const fwCanvas = $("fireworks");
+const fctx = fwCanvas.getContext("2d");
+let sparks = [];
+function fResize(){
+  fwCanvas.width = innerWidth * devicePixelRatio;
+  fwCanvas.height = innerHeight * devicePixelRatio;
+  fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+addEventListener("resize", fResize); fResize();
+
+function firework(x=Math.random()*innerWidth, y=innerHeight*(0.2+Math.random()*0.4)){
+  const colors = [330, 260, 210, 45];
+  const hue = colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<90;i++){
+    const a = Math.random()*Math.PI*2;
+    const sp = 1.5 + Math.random()*4.5;
+    sparks.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 60 + Math.random()*30, hue, r: 2 + Math.random()*2 });
+  }
+}
+function fwTick(){
+  fctx.clearRect(0,0,innerWidth,innerHeight);
+  sparks = sparks.filter(s=>s.life>0);
+  for(const s of sparks){
+    s.x+=s.vx; s.y+=s.vy;
+    s.vx*=0.98; s.vy*=0.98; s.vy+=0.03;
+    s.life--;
+    fctx.globalAlpha = Math.max(0, s.life/90);
+    fctx.fillStyle = `hsl(${s.hue} 90% 60%)`;
+    fctx.beginPath(); fctx.arc(s.x, s.y, s.r, 0, Math.PI*2); fctx.fill();
+  }
+  fctx.globalAlpha=1;
+  requestAnimationFrame(fwTick);
+}
+fwTick();
+
+/* Floating hearts */
+const floatLayer = $("floatLayer");
+const HEARTS = ["💖","💗","💘","💝","💓","💞","✨","💋","🍦","🎬","🏎️"];
+function launchHearts(count=18){
+  for(let i=0;i<count;i++){
+    const el = document.createElement("div");
+    el.className = "float-heart";
+    el.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
+    el.style.left = Math.random()*100 + "vw";
+    el.style.bottom = (-10 - Math.random()*20) + "px";
+    el.style.animationDuration = (4.5 + Math.random()*3.5) + "s";
+    el.style.fontSize = (16 + Math.random()*18) + "px";
+    el.style.opacity = (0.65 + Math.random()*0.35);
+    floatLayer.appendChild(el);
+    el.addEventListener("animationend", ()=> el.remove());
+  }
+}
+
+/* Quotes (100+ original + personalized vibes) */
+const QUOTES_BASE = [
+  "Aditi, you make ordinary moments feel like celebrations.",
+  "Your smile is a whole warm scene by itself.",
+  "If kindness had a signature, it would look like you.",
+  "You’re main-character energy — gentle and powerful.",
+  "You deserve love that feels safe, calm, and real.",
+  "Your vibe is comfort with a glow.",
+  "You’re the sweetest plot twist in any story.",
+  "You make hearts feel at home.",
+  "You’re proof that soft can be strong.",
+  "You deserve happiness that stays.",
+  "You’re the ‘wow’ in my day.",
+  "Your laugh is my favorite kind of music.",
+  "You turn small things into special memories.",
+  "You’re the reason smiles feel easy.",
+  "You deserve peace in your mind and glow in your heart.",
+  "K-drama taught me one thing: the best scenes feel like you.",
+  "If life had episodes, your birthday is the best one.",
+  "You’re sweeter than the first bite of ice cream.",
+  "BMW M4 energy: smooth, classy, powerful — like your vibe.",
+  "You’re the kind of person people remember in a good way."
+];
+const extra = [];
+const stems = ["You deserve","You make","You are","I hope your year brings","Your smile is","Your vibe is","Your heart is","Your kindness is"];
+const ends = [
+  "peace that stays.","joy that feels easy.","love that feels safe.","a day full of sweet surprises.",
+  "moments that become memories.","reasons to smile every day.","confidence in every step.",
+  "good news on repeat.","soft mornings and bright nights.","people who appreciate you.",
+  "success that feels calm.","a glow that never fades.","a year that treats you gently."
+];
+for(let i=0;i<85;i++){
+  extra.push(`${rand(stems)} ${rand(ends)}`);
+}
+const ALL_QUOTES = [...QUOTES_BASE, ...extra];
+
+function renderQuotes(){
+  const box = $("quoteBox");
+  box.innerHTML = "";
+  ALL_QUOTES.slice(0, 120).forEach((q, idx)=>{
+    const div = document.createElement("div");
+    div.className = "quoteRow";
+    div.innerHTML = `${escapeHtml(q)}<br><small>#${idx+1}</small>`;
+    box.appendChild(div);
+  });
+}
+renderQuotes();
+$("shuffleQuotes").addEventListener("click", ()=>{ shuffleArray(ALL_QUOTES); renderQuotes(); burstConfetti(90); });
+$("copyTopQuote").addEventListener("click", async ()=>{
+  const top = ALL_QUOTES[0] || "Happy Birthday Aditi!";
+  try{ await navigator.clipboard.writeText(top); alert("Copied ✅"); }catch{ alert("Copy not supported"); }
+});
+$("quoteStorm").addEventListener("click", ()=>{ launchHearts(34); burstConfetti(220); firework(); $("quickOutput").textContent="Quote Storm activated 💖"; });
+
+/* Letter */
+const LETTER =
+`Aditi,
+
+Happy Birthday 🎂✨
+This page is made to celebrate you — your kindness, your smile, and your vibe.
+
+${ONE_SPECIAL_LINE}
+
+May your year be full of:
+💛 peace
+🌸 confidence
+⭐ big wins
+🎬 K-drama happiness
+🍦 ice cream moments
+🏎️ dream car energy
+🎶 and music that makes you smile
+
+— ${FROM_NAME}`;
+
+let li=0, typing=false;
+function typeLetter(reset=false){
+  if(typing) return;
+  typing=true;
+  if(reset){ li=0; $("typedLetter").textContent=""; }
+  const step = ()=>{
+    if(li <= LETTER.length){
+      $("typedLetter").textContent = LETTER.slice(0, li);
+      li++;
+      const ch = LETTER[li-1];
+      const speed = ch === "\n" ? 18 : 12 + Math.random()*22;
+      setTimeout(step, speed);
+    } else typing=false;
+  };
+  step();
+}
+typeLetter(true);
+$("retype").addEventListener("click", ()=> typeLetter(true));
+$("openLetter").addEventListener("click", ()=> openModal("💌 Birthday Letter", LETTER));
+
+/* Gentle message (body-kind, no weight/diet talk) */
+const GENTLE = [
+  "Aditi, you don’t have to be perfect to be loved.\nYou deserve kindness — from others and from yourself.\nToday is about joy, not pressure. 💛",
+  "You are already worthy.\nYour value isn’t measured by any number.\nYou deserve peace and confidence every single day. 🌼",
+  "Your body deserves respect.\nYour heart deserves softness.\nAnd you deserve to enjoy your ice cream happily. 🍦✨"
+];
+$("gentleBtn").addEventListener("click", ()=>{ $("gentleOut").textContent = rand(GENTLE); launchHearts(10); });
+
+/* Specials */
+const DRAMA_SCENES = [
+  "🎬 Scene 1: Aditi enters.\nThe background music starts.\nEveryone smiles.\nThe day instantly gets better.\n(Cut to: birthday cake + happy tears ✨)",
+  "🎬 Scene 2: A surprise ice cream date.\nThe sky looks prettier.\nThe vibe is soft.\nAditi laughs.\n(End credit: best day ever 🍦)",
+  "🎬 Scene 3: Aditi’s birthday episode.\nPlot twist: she gets EVERYTHING she deserves.\nRating: 10/10.\nRenewed for next season. 💛"
+];
+const ICE = [
+  "🍦 Flavor pick: Vanilla + caramel.\nWish: a calm year + sweet surprises.",
+  "🍦 Flavor pick: Chocolate.\nWish: big wins + cozy nights.",
+  "🍦 Flavor pick: Strawberry.\nWish: soft happiness + confident energy.",
+  "🍦 Flavor pick: Mango.\nWish: sunshine moments + fun memories."
+];
+const M4 = [
+  "🏎️ Ignition ON.\nMode: Smooth.\nMusic: your favorite.\nDestination: celebration.\nAditi’s vibe: unstoppable. 👑",
+  "🏎️ BMW M4 moment:\nClean look.\nPower energy.\nMain-character drive.\nToday belongs to Aditi ✨",
+  "🏎️ Dream garage note:\nOne day you’ll get everything you want.\nAnd I’ll be cheering the loudest."
+];
+const NANCY = [
+  "🎶 Nancy vibe: bright + fun + confident.\nToday’s mood: dance + smile + celebrate ✨",
+  "🎶 MOMOLAND energy:\nHappiness on repeat.\nNo stress.\nOnly birthday glow. 💖",
+  "🎶 Aditi playlist rule:\nOne song for hype.\nOne for soft vibes.\nOne for memories.\nAll for her."
+];
+
+$("dramaBtn").addEventListener("click", ()=>{ $("dramaOut").textContent = rand(DRAMA_SCENES); burstConfetti(80); });
+$("iceBtn").addEventListener("click", ()=>{ $("iceOut").textContent = rand(ICE); launchHearts(8); });
+$("m4Btn").addEventListener("click", ()=>{ $("m4Out").textContent = rand(M4); firework(); });
+$("nancyBtn").addEventListener("click", ()=>{ $("nancyOut").textContent = rand(NANCY); burstConfetti(120); });
+
+/* Quick buttons */
+const COMPLIMENTS = [
+  "Aditi, your smile changes the mood in the best way.",
+  "You have that rare mix of calm + charm.",
+  "Your kindness is real — people feel it.",
+  "You make people comfortable just by being you.",
+  "You’re genuinely special — in a real way.",
+  "You deserve a year full of proud moments.",
+  "You bring warmth without even trying.",
+  "K-drama main character? That’s you."
+];
+$("btnCompliment").addEventListener("click", ()=>{ $("quickOutput").textContent = rand(COMPLIMENTS); launchHearts(8); });
+$("btnQuote").addEventListener("click", ()=>{ $("quickOutput").textContent = rand(ALL_QUOTES); launchHearts(6); });
+$("btnFirework").addEventListener("click", ()=> firework());
+$("btnConfetti").addEventListener("click", ()=> burstConfetti(180));
+$("btnKiss").addEventListener("click", ()=>{ $("quickOutput").textContent="💋 Pop! Cute kiss vibes only."; launchHearts(14); });
+$("btnIce").addEventListener("click", ()=>{ $("quickOutput").textContent = rand(ICE).replaceAll("\n"," "); launchHearts(10); });
+$("btnDrama").addEventListener("click", ()=>{ $("quickOutput").textContent = rand(DRAMA_SCENES).split("\n")[0] + " ✨"; burstConfetti(90); });
+$("btnM4").addEventListener("click", ()=>{ $("quickOutput").textContent = rand(M4).split("\n")[0] + " 🏎️"; firework(); });
+
+/* Wish wall */
+const WISH_KEY = "aditi_funland_wishes_v2";
+const getWishes = ()=>{ try{return JSON.parse(localStorage.getItem(WISH_KEY))||[];}catch{return [];} };
+const setWishes = (w)=> localStorage.setItem(WISH_KEY, JSON.stringify(w));
+function renderWishes(){
+  const list = $("wishList");
+  const w = getWishes().slice().reverse();
+  list.innerHTML = "";
+  if(w.length===0){ list.innerHTML = `<div class="sub">No wishes yet — add the first one ✨</div>`; return; }
+  w.forEach((it, idx)=>{
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `<div><div>${escapeHtml(it.text)}</div><small>${new Date(it.ts).toLocaleString()}</small></div>`;
+    const del = document.createElement("button");
+    del.className="del"; del.textContent="Delete";
+    del.addEventListener("click", ()=>{
+      const all = getWishes();
+      const realIndex = all.length - 1 - idx;
+      all.splice(realIndex,1);
+      setWishes(all); renderWishes();
+    });
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+renderWishes();
+$("wishForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const text = $("wishInput").value.trim();
+  if(!text) return;
+  const all = getWishes();
+  all.push({text, ts: Date.now()});
+  setWishes(all);
+  $("wishInput").value="";
+  renderWishes();
+  burstConfetti(110);
+});
+$("clearWishes").addEventListener("click", ()=>{ setWishes([]); renderWishes(); });
+
+/* Surprises (personalized) */
+const SURPRISES = [
+  "🎁 Surprise idea: Ice cream date + handwritten note (killer combo).",
+  "🎬 Surprise idea: ‘K-drama episode’ night — snacks + cozy vibes + one sweet message.",
+  "🏎️ Surprise idea: BMW M4 wallpaper + ‘dream garage’ note — simple but personal.",
+  "🎶 Surprise idea: A mini playlist with a Nancy/MOMOLAND vibe + a sweet caption.",
+  "⭐ Surprise idea: Ask her 1 wish for the year and promise support — calm + real.",
+  "💋 Cute idea: One good morning message + one 💋 emoji + one genuine compliment."
+];
+$("surpriseBtn").addEventListener("click", ()=>{ $("surpriseOut").textContent = rand(SURPRISES); launchHearts(10); burstConfetti(90); });
+
+/* Quizzes */
+function renderQuiz(el, questions, scoreEl, resetBtn){
+  let score = 0;
+  let answered = 0;
+  const root = $(el);
+  root.innerHTML = "";
+  questions.forEach((q, qi)=>{
+    const wrap = document.createElement("div");
+    wrap.className = "q";
+    wrap.innerHTML = `<h3>${escapeHtml(q.q)}</h3>`;
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    q.options.forEach((opt, oi)=>{
+      const b = document.createElement("div");
+      b.className = "opt";
+      b.textContent = opt;
+      b.addEventListener("click", ()=>{
+        if (b.classList.contains("correct") || b.classList.contains("wrong")) return;
+        Array.from(opts.children).forEach(c=> c.style.pointerEvents="none");
+        answered++;
+        if(oi === q.correct){
+          b.classList.add("correct");
+          score++;
+          burstConfetti(40);
+          launchHearts(4);
+        } else {
+          b.classList.add("wrong");
+          opts.children[q.correct].classList.add("correct");
+        }
+        $(scoreEl).textContent = `Score: ${score}/${questions.length}`;
+        if(answered === questions.length){
+          firework();
+          $(scoreEl).textContent += " • Finished 🎉";
+        }
+      });
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    root.appendChild(wrap);
+  });
+  $(scoreEl).textContent = `Score: 0/${questions.length}`;
+  $(resetBtn).addEventListener("click", ()=> renderQuiz(el, questions, scoreEl, resetBtn), { once:false });
+}
+
+/* Quiz 1 (personalized to what you told me) */
+const QUIZ1 = [
+  { q:"Aditi’s birthday is on…", options:["Feb 09","Jan 09","Mar 09","Dec 09"], correct:0 },
+  { q:"Aditi is a fan of…", options:["K-dramas","Only cartoons","No shows","Football highlights"], correct:0 },
+  { q:"Favorite treat vibe?", options:["Ice cream 🍦","No desserts","Only spicy","No snacks ever"], correct:0 },
+  { q:"Dream car energy?", options:["BMW M4 🏎️","Bicycle only","Bus only","Tractor only"], correct:0 },
+  { q:"Aditi’s celebration mood is…", options:["Main character ✨","Boring","Sleepy forever","No fun"], correct:0 }
+];
+
+/* Quiz 2 (kind + fun; no body-shaming, no pressure) */
+const QUIZ2 = [
+  { q:"Best birthday vibe for Aditi?", options:["Joy + peace","Stress + drama","Cold silence","Rude jokes"], correct:0 },
+  { q:"A kind reminder is…", options:["You’re worthy as you are","You must be perfect","Compare yourself","Skip happiness"], correct:0 },
+  { q:"Pick the cutest plan:", options:["K-drama night + ice cream","Ignore the day","Argue","No celebration"], correct:0 },
+  { q:"Music vibe today:", options:["Nancy/MOMOLAND energy 🎶","Silence only","Sad mood only","Angry mood"], correct:0 }
+];
+
+renderQuiz("quiz1", QUIZ1, "quiz1Score", "resetQuiz1");
+renderQuiz("quiz2", QUIZ2, "quiz2Score", "resetQuiz2");
+
+/* Scroll buttons */
+$("scrollGames").addEventListener("click", ()=> document.querySelector("#games").scrollIntoView({behavior:"smooth"}));
+$("scrollQuotes").addEventListener("click", ()=> document.querySelector("#quotes").scrollIntoView({behavior:"smooth"}));
+$("floatHearts").addEventListener("click", ()=> launchHearts(26));
+
+/* Tap-the-hearts game */
+let tapTimer=null, tapTime=30, tapScore=0, tapRunning=false;
+function spawnTapHeart(){
+  const zone = $("tapZone");
+  const el = document.createElement("div");
+  el.textContent = rand(["💖","💗","💘","💝","💋","✨","🍦","🎬","🏎️"]);
+  el.style.position="absolute";
+  el.style.left = (10 + Math.random()*80) + "%";
+  el.style.top = (10 + Math.random()*70) + "%";
+  el.style.fontSize = (22 + Math.random()*20) + "px";
+  el.style.cursor="pointer";
+  el.style.userSelect="none";
+  el.style.filter="drop-shadow(0 10px 18px rgba(0,0,0,.45))";
+  zone.appendChild(el);
+  const life = setTimeout(()=> el.remove(), 950);
+  el.addEventListener("click", ()=>{
+    clearTimeout(life);
+    el.remove();
+    tapScore++;
+    $("tapScore").textContent = tapScore;
+    burstConfetti(10);
+  });
+}
+$("tapStart").addEventListener("click", ()=>{
+  if(tapRunning) return;
+  tapRunning=true;
+  tapTime=30; tapScore=0;
+  $("tapTime").textContent=tapTime;
+  $("tapScore").textContent=tapScore;
+  $("tapOut").textContent="";
+  $("tapZone").innerHTML="";
+  const spawnLoop = setInterval(()=>{ if(!tapRunning) return; spawnTapHeart(); }, 260);
+  tapTimer = setInterval(()=>{
+    tapTime--;
+    $("tapTime").textContent=tapTime;
+    if(tapTime<=0){
+      clearInterval(tapTimer);
+      clearInterval(spawnLoop);
+      tapRunning=false;
+      $("tapOut").textContent = `Finished! Score: ${tapScore}.`;
+      firework(); burstConfetti(140); launchHearts(16);
+    }
+  }, 1000);
+});
+
+/* Word scramble */
+const SCRAMBLE = [
+  { word:"ADITI", hint:"The birthday girl ✨" },
+  { word:"KDRAMA", hint:"Her comfort zone 🎬" },
+  { word:"ICECREAM", hint:"Her favorite treat 🍦" },
+  { word:"BMWM4", hint:"Dream car energy 🏎️" },
+  { word:"NANCY", hint:"MOMOLAND vibe 🎶" },
+  { word:"CELEBRATE", hint:"What we do today" },
+];
+let currentScr = null;
+function scramble(s){
+  const arr = s.split("");
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr.join("");
+}
+function newScramble(){
+  currentScr = rand(SCRAMBLE);
+  $("scrambleWord").textContent = scramble(currentScr.word);
+  $("scrambleHint").textContent = "Hint: " + currentScr.hint;
+  $("scrambleOut").textContent = "";
+  $("scrambleInput").value = "";
+}
+newScramble();
+$("scrambleNew").addEventListener("click", newScramble);
+$("scrambleCheck").addEventListener("click", ()=>{
+  const ans = $("scrambleInput").value.trim().toUpperCase();
+  if(!ans) return;
+  if(ans === currentScr.word){
+    $("scrambleOut").textContent = "Correct ✅";
+    burstConfetti(90); launchHearts(12); firework();
+    setTimeout(newScramble, 900);
+  } else {
+    $("scrambleOut").textContent = "Try again 🙂";
+  }
+});
+
+/* Memory match */
+const MEM_EMOJI = ["💖","💋","✨","🎂","🌸","⭐","🍦","🎬"];
+let memFirst=null, memLock=false, memMoves=0;
+function newMemory(){
+  memFirst=null; memLock=false; memMoves=0; $("memMoves").textContent="0";
+  const pairs = [...MEM_EMOJI, ...MEM_EMOJI];
+  shuffleArray(pairs);
+  const grid = $("memoryGrid");
+  grid.innerHTML="";
+  pairs.forEach((em)=>{
+    const c = document.createElement("div");
+    c.className = "memCard";
+    c.textContent = "❓";
+    c.dataset.val = em;
+    c.dataset.state = "hidden";
+    c.addEventListener("click", ()=>{
+      if(memLock) return;
+      if(c.dataset.state !== "hidden") return;
+      c.dataset.state="revealed";
+      c.classList.add("revealed");
+      c.textContent = em;
+
+      if(!memFirst){ memFirst=c; }
+      else{
+        memMoves++; $("memMoves").textContent=String(memMoves);
+        if(memFirst.dataset.val === c.dataset.val){
+          memFirst.classList.add("matched"); c.classList.add("matched");
+          memFirst.dataset.state="matched"; c.dataset.state="matched";
+          memFirst=null;
+          burstConfetti(25);
+          const done = Array.from(grid.children).every(x=>x.dataset.state==="matched");
+          if(done){ firework(); burstConfetti(160); openModal("🧩 Memory Match", `All matched! Moves: ${memMoves}\nAditi = champion 🏆✨`); }
+        } else {
+          memLock=true;
+          setTimeout(()=>{
+            memFirst.dataset.state="hidden";
+            c.dataset.state="hidden";
+            memFirst.classList.remove("revealed");
+            c.classList.remove("revealed");
+            memFirst.textContent="❓";
+            c.textContent="❓";
+            memFirst=null;
+            memLock=false;
+          }, 650);
+        }
+      }
+    });
+    grid.appendChild(c);
+  });
+}
+$("memNew").addEventListener("click", newMemory);
+newMemory();
+
+/* Tic Tac Toe */
+const ttt = $("ttt");
+let board = Array(9).fill("");
+let your = "❌";
+let bot = "⭕";
+let tttOver=false;
+function renderTTT(){
+  ttt.innerHTML="";
+  board.forEach((v,i)=>{
+    const s = document.createElement("div");
+    s.className="sq";
+    s.textContent = v || "";
+    s.addEventListener("click", ()=> playTTT(i));
+    ttt.appendChild(s);
+  });
+}
+function winner(b){
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for(const [a,c,d] of lines){ if(b[a] && b[a]===b[c] && b[a]===b[d]) return b[a]; }
+  if(b.every(x=>x)) return "draw";
+  return null;
+}
+function bestMove(b, me, you){
+  for(let i=0;i<9;i++){ if(!b[i]){ const t=[...b]; t[i]=me; if(winner(t)===me) return i; } }
+  for(let i=0;i<9;i++){ if(!b[i]){ const t=[...b]; t[i]=you; if(winner(t)===you) return i; } }
+  if(!b[4]) return 4;
+  const corners=[0,2,6,8].filter(i=>!b[i]); if(corners.length) return rand(corners);
+  const empties=b.map((v,i)=>v?null:i).filter(x=>x!==null); return empties.length? rand(empties) : -1;
+}
+function endTTT(w){
+  tttOver=true;
+  if(w==="draw"){ $("tttStatus").textContent="Draw! Nice game."; }
+  else if(w===your){ $("tttStatus").textContent="You win! 🎉"; burstConfetti(120); firework(); }
+  else { $("tttStatus").textContent="Bot wins! Rematch? 😄"; }
+}
+function playTTT(i){
+  if(tttOver || board[i]) return;
+  board[i]=your; renderTTT();
+  let w = winner(board); if(w){ endTTT(w); return; }
+  const move = bestMove(board, bot, your);
+  if(move !== -1){ board[move]=bot; renderTTT(); w = winner(board); if(w) endTTT(w); }
+}
+$("tttReset").addEventListener("click", ()=>{ board=Array(9).fill(""); tttOver=false; $("tttStatus").textContent="Your turn."; renderTTT(); });
+renderTTT();
+
+/* Love Spin Wheel */
+const wheel = $("wheel");
+const wctx = wheel.getContext("2d");
+let PRIZES = [
+  "🍦 Ice cream date (her choice)",
+  "🎬 K-drama night + snacks",
+  "💌 Write 7 genuine lines for Aditi",
+  "🏎️ BMW M4 wallpaper + sweet caption",
+  "🎶 Mini Nancy/MOMOLAND vibe playlist",
+  "💖 10 compliments (fast)",
+  "💋 Cute kiss emoji + one sweet line",
+  "✨ One reasonable wish",
+  "📸 Tiny photo collage (4 pics)",
+  "🌸 Flowers/chocolates + note"
+];
+const SPIN_KEY="aditi_funland_spin_v2";
+const getSpins=()=>{ try{return JSON.parse(localStorage.getItem(SPIN_KEY))||[];}catch{return [];} };
+const setSpins=(a)=>localStorage.setItem(SPIN_KEY, JSON.stringify(a));
+let wheelAngle=0, spinning=false;
+
+function drawWheel(){
+  const size=wheel.width, cx=size/2, cy=size/2, radius=size/2-6;
+  wctx.clearRect(0,0,size,size);
+  const n=PRIZES.length;
+  const slice=(Math.PI*2)/n;
+  const grad = wctx.createRadialGradient(cx,cy,radius*0.2,cx,cy,radius);
+  grad.addColorStop(0,"rgba(255,255,255,.06)");
+  grad.addColorStop(1,"rgba(255,255,255,.14)");
+  wctx.fillStyle=grad;
+  wctx.beginPath(); wctx.arc(cx,cy,radius+2,0,Math.PI*2); wctx.fill();
+
+  wctx.save(); wctx.translate(cx,cy); wctx.rotate(wheelAngle);
+  for(let i=0;i<n;i++){
+    const a0=i*slice, a1=a0+slice;
+    const hue=[330,260,210,45][i%4];
+    wctx.fillStyle=`hsla(${hue},90%,58%,0.22)`;
+    wctx.strokeStyle="rgba(255,255,255,.10)"; wctx.lineWidth=2;
+    wctx.beginPath(); wctx.moveTo(0,0); wctx.arc(0,0,radius,a0,a1); wctx.closePath();
+    wctx.fill(); wctx.stroke();
+
+    wctx.save();
+    wctx.rotate(a0+slice/2);
+    wctx.textAlign="right";
+    wctx.fillStyle="rgba(255,255,255,.92)";
+    wctx.font="900 11px ui-sans-serif,system-ui";
+    const label=PRIZES[i].length>22?PRIZES[i].slice(0,22)+"…":PRIZES[i];
+    wctx.fillText(label, radius-12, 4);
+    wctx.restore();
+  }
+  wctx.fillStyle="rgba(0,0,0,.45)";
+  wctx.strokeStyle="rgba(255,255,255,.12)"; wctx.lineWidth=2;
+  wctx.beginPath(); wctx.arc(0,0,32,0,Math.PI*2); wctx.fill(); wctx.stroke();
+  wctx.fillStyle="rgba(255,255,255,.92)";
+  wctx.font="950 12px ui-sans-serif,system-ui";
+  wctx.textAlign="center";
+  wctx.fillText("SPIN", 0, 4);
+  wctx.restore();
+}
+function getPrizeIndex(){
+  const n=PRIZES.length, slice=(Math.PI*2)/n;
+  let a=wheelAngle%(Math.PI*2); if(a<0) a+=Math.PI*2;
+  const pointerAngle = Math.PI*1.5;
+  let rel = pointerAngle - a;
+  rel = (rel%(Math.PI*2) + Math.PI*2)%(Math.PI*2);
+  return Math.floor(rel/slice)%n;
+}
+function renderSpinHistory(){
+  const items = getSpins().slice().reverse();
+  $("spinHistory").innerHTML="";
+  if(items.length===0){ $("spinHistory").innerHTML = `<div class="sub">No spins yet — spin the wheel 🎡</div>`; return; }
+  items.forEach(it=>{
+    const row=document.createElement("div");
+    row.className="spin-item";
+    row.innerHTML=`<div>${escapeHtml(it.prize)}</div><small>${new Date(it.ts).toLocaleString()}</small>`;
+    $("spinHistory").appendChild(row);
+  });
+}
+function spin(){
+  if(spinning) return;
+  spinning=true;
+  const extra = 6 + Math.random()*4;
+  const target = wheelAngle + extra*Math.PI*2 + Math.random()*Math.PI*2;
+  const start = performance.now();
+  const duration = 3300 + Math.random()*600;
+  const startAngle = wheelAngle;
+  const ease = t => 1 - Math.pow(1-t,3);
+  function anim(now){
+    const t=Math.min(1,(now-start)/duration);
+    wheelAngle = startAngle + (target-startAngle)*ease(t);
+    drawWheel();
+    if(t<1) requestAnimationFrame(anim);
+    else{
+      spinning=false;
+      const prize = PRIZES[getPrizeIndex()];
+      $("spinOut").textContent = "Unlocked: " + prize;
+      const hist=getSpins(); hist.push({prize, ts:Date.now()});
+      setSpins(hist.slice(-7));
+      renderSpinHistory();
+      burstConfetti(170); launchHearts(12);
+      openModal("🎡 Spin Result", `Aditi unlocked:\n\n${prize}\n\n— ${FROM_NAME}`);
+    }
+  }
+  requestAnimationFrame(anim);
+}
+$("spinBtn").addEventListener("click", spin);
+$("shuffleBtn").addEventListener("click", ()=>{ shuffleArray(PRIZES); drawWheel(); burstConfetti(70); });
+drawWheel(); renderSpinHistory();
+
+/* Kiss Catcher (cute) */
+const kg = $("kissGame");
+const kctx = kg.getContext("2d");
+let kRunning=false, kScore=0, kBasketX=kg.width/2, kDrops=[];
+let kAnim=null;
+
+CanvasRenderingContext2D.prototype.roundRect = CanvasRenderingContext2D.prototype.roundRect || function(x,y,w,h,r){
+  const rr = Math.min(r, w/2, h/2);
+  this.beginPath();
+  this.moveTo(x+rr,y);
+  this.arcTo(x+w,y,x+w,y+h,rr);
+  this.arcTo(x+w,y+h,x,y+h,rr);
+  this.arcTo(x,y+h,x,y,rr);
+  this.arcTo(x,y,x+w,y,rr);
+  this.closePath();
+  return this;
+};
+
+function kReset(){ kScore=0; $("kissScore").textContent="0"; kBasketX = kg.width/2; kDrops = []; }
+function kSpawn(){ kDrops.push({ x: 20 + Math.random()*(kg.width-40), y: -20, v: 1.8 + Math.random()*2.5, t: rand(["💋","💖","✨","🍦"]) }); }
+function kDraw(){
+  kctx.clearRect(0,0,kg.width,kg.height);
+  kctx.fillStyle="rgba(255,255,255,.03)";
+  kctx.fillRect(0,0,kg.width,kg.height);
+  kctx.font="26px system-ui";
+  for(const d of kDrops){ kctx.fillText(d.t, d.x, d.y); }
+  const bx = Math.max(34, Math.min(kg.width-34, kBasketX));
+  kctx.beginPath();
+  kctx.fillStyle="rgba(255,255,255,.10)";
+  kctx.strokeStyle="rgba(255,255,255,.18)";
+  kctx.lineWidth=2;
+  kctx.roundRect(bx-48, kg.height-30, 96, 20, 12);
+  kctx.fill(); kctx.stroke();
+  kctx.fillStyle="rgba(255,255,255,.85)";
+  kctx.font="800 12px system-ui";
+  kctx.fillText("Catch 💋 (cute!)", 12, 18);
+}
+function kTick(){
+  if(!kRunning) return;
+  if(Math.random()<0.06) kSpawn();
+  const basketY = kg.height-30;
+  const bx = Math.max(34, Math.min(kg.width-34, kBasketX));
+  kDrops.forEach(d=> d.y += d.v);
+  kDrops = kDrops.filter(d=>{
+    const hit = d.y >= basketY-10 && d.y <= basketY+20 && Math.abs(d.x - bx) < 52;
+    if(hit){
+      kScore++;
+      $("kissScore").textContent = String(kScore);
+      burstConfetti(10);
+      return false;
+    }
+    return d.y < kg.height + 30;
+  });
+  kDraw();
+  kAnim = requestAnimationFrame(kTick);
+}
+function kStart(){ if(kRunning) return; kRunning=true; kReset(); kDraw(); kTick(); }
+function kStop(){ kRunning=false; if(kAnim) cancelAnimationFrame(kAnim); kDraw(); }
+$("kissStart").addEventListener("click", kStart);
+$("kissStop").addEventListener("click", kStop);
+document.addEventListener("mousemove", (e)=>{
+  const rect = kg.getBoundingClientRect();
+  if(e.clientY >= rect.top && e.clientY <= rect.bottom){
+    const x = (e.clientX - rect.left) * (kg.width/rect.width);
+    kBasketX = x;
+  }
+});
+document.addEventListener("touchmove", (e)=>{
+  const t = e.touches[0];
+  if(!t) return;
+  const rect = kg.getBoundingClientRect();
+  const x = (t.clientX - rect.left) * (kg.width/rect.width);
+  kBasketX = x;
+}, {passive:true});
+kDraw();
+
+/* Playlist ideas */
+const SONG_IDEAS = [
+  "🎵 Make a ‘Nancy energy’ mini playlist: 3 hype songs + 2 calm songs.",
+  "🎵 Make a ‘K-drama mood’ playlist for cozy nights + ice cream.",
+  "🎵 Pick 1 song that reminds you of her smile and send it with one sweet line.",
+  "🎵 Create a ‘Feb 09’ playlist cover + 6 tracks (Aditi-only edition).",
+  "🎵 Make a ‘Drive like an M4’ playlist — smooth + confident energy."
+];
+function newSongIdea(){ $("songOut").textContent = rand(SONG_IDEAS); }
+$("newSongIdea").addEventListener("click", newSongIdea);
+newSongIdea();
+
+/* Celebration controls */
+function megaCelebration(level=260){
+  burstConfetti(level);
+  launchHearts(Math.floor(level/8));
+  firework(); setTimeout(()=> firework(), 220); setTimeout(()=> firework(), 460);
+}
+function calm(){ confetti=[]; sparks=[]; $("quickOutput").textContent="Calm mode 🫧"; }
+$("confettiNow").addEventListener("click", ()=> burstConfetti(220));
+$("fireworksNow").addEventListener("click", ()=> firework());
+$("heartsNow").addEventListener("click", ()=> launchHearts(28));
+$("kissNow").addEventListener("click", ()=> launchHearts(18));
+$("sparkleNow").addEventListener("click", ()=> megaCelebration(170));
+$("calmNow").addEventListener("click", calm);
+$("partyNow").addEventListener("click", ()=> megaCelebration(260));
+$("megaNow").addEventListener("click", ()=> megaCelebration(460));
+$("sparkleBtn").addEventListener("click", ()=> megaCelebration(240));
+$("celebrateBtn").addEventListener("click", ()=> megaCelebration(520));
+
+/* Finale */
+$("finaleBtn").addEventListener("click", ()=>{
+  megaCelebration(560);
+  $("finaleOut").textContent =
+`👑 Aditi is officially crowned:
+
+• Queen of Feb 09
+• CEO of K-Drama Vibes 🎬
+• Ice Cream Royalty 🍦
+• Dream Garage: BMW M4 🏎️
+• Main Character (forever) ✨
+
+Happy Birthday, Aditi 🎂💛
+
+— ${FROM_NAME}`;
+  openModal("👑 Birthday Crown", $("finaleOut").textContent);
+});
+
+/* Music button (no autoplay) */
+let musicOn=false;
+$("musicBtn").addEventListener("click", async ()=>{
+  const a = $("bgm");
+  if(!a.querySelector("source")){
+    openModal("🎵 Music", "No music file attached.\nIf you want, add a local file:\n\n<audio id=\"bgm\" loop>\n  <source src=\"music.mp3\" type=\"audio/mpeg\">\n</audio>\n\nThen it will play on tap.");
+    return;
+  }
+  try{
+    if(!musicOn){ await a.play(); musicOn=true; $("musicBtn").textContent="⏸ Music"; }
+    else { a.pause(); musicOn=false; $("musicBtn").textContent="🎵 Music"; }
+  }catch{ openModal("🎵 Music", "Tap again to allow audio on this device."); }
+});
+
+/* First impression */
+burstConfetti(150);
+launchHearts(16);
+$("quickOutput").textContent = "Tap a surprise above to start the fun ✨";
+</script>
+</body>
+</html>
